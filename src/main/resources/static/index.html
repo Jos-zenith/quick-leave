@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>Leave Management System</h1>
+            <p>Manage Employee Leave Requests Efficiently</p>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container main-container">
+        
+        <!-- Leave Application Form -->
+        <section class="form-section">
+            <h2 id="formTitle">Apply for Leave</h2>
+            <form id="leaveForm">
+                <input type="hidden" id="leaveId">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="employeeId">Employee ID *</label>
+                        <input type="text" id="employeeId" required placeholder="e.g., EMP001">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="employeeName">Employee Name *</label>
+                        <input type="text" id="employeeName" required placeholder="e.g., John Doe">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="leaveType">Leave Type *</label>
+                        <select id="leaveType" required>
+                            <option value="">-- Select Leave Type --</option>
+                            <option value="Casual">Casual Leave</option>
+                            <option value="Sick">Sick Leave</option>
+                            <option value="Paid">Paid Leave</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fromDate">From Date *</label>
+                        <input type="date" id="fromDate" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="toDate">To Date *</label>
+                        <input type="date" id="toDate" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reason">Reason</label>
+                        <input type="text" id="reason" placeholder="Optional reason for leave">
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="submitBtn">Submit Leave Request</button>
+                    <button type="button" class="btn btn-secondary" id="cancelBtn" style="display:none;">Cancel</button>
+                </div>
+            </form>
+        </section>
+        
+        <!-- Filter and Actions Section -->
+        <section class="filter-section">
+            <h2>Leave Requests</h2>
+            <div class="filter-controls">
+                <label for="statusFilter">Filter by Status:</label>
+                <select id="statusFilter">
+                    <option value="All">All</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+                
+                <button class="btn btn-refresh" id="refreshBtn">🔄 Refresh</button>
+            </div>
+        </section>
+        
+        <!-- Leave Requests Table -->
+        <section class="table-section">
+            <div id="loadingSpinner" class="loading-spinner" style="display:none;">
+                <div class="spinner"></div>
+                <p>Loading...</p>
+            </div>
+            
+            <div id="errorMessage" class="error-message" style="display:none;"></div>
+            
+            <div class="table-responsive">
+                <table id="leaveTable">
+                    <thead>
+                        <tr>
+                            <th>Leave ID</th>
+                            <th>Employee ID</th>
+                            <th>Employee Name</th>
+                            <th>Leave Type</th>
+                            <th>From Date</th>
+                            <th>To Date</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                            <th>Applied On</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaveTableBody">
+                        <tr>
+                            <td colspan="10" class="no-data">No leave requests found. Apply for a leave to get started!</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Leave Management System | Built with Spring Boot & MySQL</p>
+        </div>
+    </footer>
+    
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
